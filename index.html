@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bernardo | Digital Communication & Learning Strategy</title>
+
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script type="module" src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1E40AF', // Deep Navy Blue
+                        'secondary': '#F59E0B', // Rich Gold/Amber
+                        'accent': '#FBBF24', // Bright Gold
+                        'dark-bg': '#0F172A', // Very Dark Navy
+                        'light-bg': '#F8FAFC', // Off White
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { 'box-shadow': '0 0 20px rgba(245, 158, 11, 0.5)' },
+                            '100%': { 'box-shadow': '0 0 40px rgba(245, 158, 11, 0.8), 0 0 60px rgba(30, 64, 175, 0.5)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Solid Navy Background */
+        .solid-navy-bg {
+            background: #0F172A;
+        }
+
+        /* Gold Text Color */
+        .gold-text {
+            color: #F59E0B;
+        }
+
+        /* Glassmorphism effect for cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hover lift effect */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(29, 78, 216, 0.5);
+        }
+
+        /* Icon animation on hover */
+        .icon-bounce:hover {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-10px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(-5px); }
+        }
+
+        /* Button pulse effect */
+        .btn-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .8; }
+        }
+
+        /* Gradient border animation */
+        .gradient-border {
+            position: relative;
+            background: white;
+            border-radius: 1rem;
+            padding: 2px;
+        }
+
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 3px;
+            background: linear-gradient(45deg, #1E40AF, #F59E0B, #FBBF24);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        /* Smooth fade for service icons */
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation Header with Backdrop Blur -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-black text-dark-bg tracking-tight">
+                Bernardo<span class="text-secondary">.</span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-semibold text-lg">
+                <a href="#services" class="hover:text-primary transition duration-300 hover:scale-110 inline-block">Services</a>
+                <a href="#about" class="hover:text-primary transition duration-300 hover:scale-110 inline-block">Expertise</a>
+                <a href="#testimonials" class="hover:text-primary transition duration-300 hover:scale-110 inline-block">Testimonials</a>
+            </div>
+            <a href="#contact" class="px-6 py-3 bg-primary text-white rounded-full text-sm font-bold hover:shadow-xl hover:scale-105 transition duration-300 shadow-md">
+                Book a Strategy Call
+            </a>
+        </nav>
+    </header>
+
+    <!-- 1. HERO SECTION with Solid Navy Background -->
+    <section id="hero" class="bg-dark-bg text-white py-24 sm:py-40 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <!-- Left: Text Content -->
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-6">
+                    🎯 Linguistics PhD • Digital Strategist
+                </div>
+                <h1 class="text-5xl sm:text-7xl font-black leading-tight mb-6">
+                    Your Expertise Deserves Better Than <span class="text-amber-400">Generic</span> Digital Strategies.
+                </h1>
+                <p class="text-2xl text-blue-50 mb-10 max-w-lg leading-relaxed">
+                    Stop losing clients to poor communication. I turn complex knowledge into clear digital strategies that actually convert — backed by linguistics science, not guesswork.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#contact" class="group px-10 py-5 bg-secondary text-white rounded-2xl text-xl font-bold shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-center space-x-2">
+                        <span>Let's Talk Strategy</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#services" class="px-10 py-5 border-2 border-white text-white rounded-2xl text-xl font-bold hover:bg-white hover:text-dark-bg transition duration-300 flex items-center justify-center">
+                        See How I Work
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Professional Photo -->
+            <div class="hidden md:flex justify-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <img src="assets/images/image_Bernardo.jpg" alt="Bernardo - Digital Communication Expert" class="w-[420px] h-[500px] rounded-3xl shadow-xl border-4 border-secondary object-cover transform hover:scale-105 transition duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF with Animated Icons -->
+    <section class="bg-white py-16" data-aos="fade-up" data-aos-duration="800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-center text-2xl font-bold text-gray-600 mb-12 tracking-wide">TRUSTED CERTIFICATIONS & ACADEMIC RIGOR</h2>
+            <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-8">
+                <div class="flex flex-col items-center icon-bounce cursor-pointer" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-3 shadow-md">
+                        <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <span class="text-base font-bold text-gray-800">PhD Linguistics</span>
+                </div>
+                <div class="flex flex-col items-center icon-bounce cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-3 shadow-md">
+                        <i data-lucide="landmark" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <span class="text-base font-bold text-gray-800">UCM/Leicester MA</span>
+                </div>
+                <div class="flex flex-col items-center icon-bounce cursor-pointer" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mb-3 shadow-md">
+                        <i data-lucide="award" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <span class="text-base font-bold text-gray-800">DELTA / CELTA</span>
+                </div>
+                <div class="flex flex-col items-center icon-bounce cursor-pointer" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mb-3 shadow-md">
+                        <i data-lucide="monitor-dot" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <span class="text-base font-bold text-gray-800">Google Certified</span>
+                </div>
+                <div class="flex flex-col items-center icon-bounce cursor-pointer" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mb-3 shadow-md">
+                        <i data-lucide="send" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <span class="text-base font-bold text-gray-800">HubSpot Inbound</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION with Hover Lift Effects -->
+    <section id="services" class="py-24 sm:py-32 bg-gray-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-5xl sm:text-6xl font-black text-dark-bg mb-6">
+                    Three Ways I Can <span class="text-secondary">Transform</span> Your Digital Presence
+                </h2>
+                <p class="text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                    Tired of "best practices" that don't work? Here's what actually moves the needle.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="service-card glass-card p-8 rounded-3xl shadow-xl hover-lift cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 flex items-center justify-center rounded-2xl bg-primary mb-6 service-icon">
+                        <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-dark-bg mb-4">Turn Your Expertise Into Learning Programs People Actually Finish</h3>
+                    <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                        Your students are dropping off because your content isn't engaging — not because it's bad. I redesign your online courses using proven pedagogical frameworks (not trendy hacks) that boost completion rates.
+                    </p>
+                    <div class="pt-4 border-t border-gray-200">
+                        <p class="text-sm font-bold text-primary uppercase tracking-wide">
+                            For: Educators, trainers, course creators
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card glass-card p-8 rounded-3xl shadow-xl hover-lift cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 flex items-center justify-center rounded-2xl bg-primary mb-6 service-icon">
+                        <i data-lucide="messages-square" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-dark-bg mb-4">Make Your Content Crystal Clear (Especially Across Cultures)</h3>
+                    <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                        Your message is getting lost in translation — literally or figuratively. I audit your content with a linguist's precision to eliminate confusion, cultural missteps, and fluff that dilutes your authority.
+                    </p>
+                    <div class="pt-4 border-t border-gray-200">
+                        <p class="text-sm font-bold text-primary uppercase tracking-wide">
+                            For: Global businesses, researchers, authors
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card glass-card p-8 rounded-3xl shadow-xl hover-lift cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 flex items-center justify-center rounded-2xl bg-secondary mb-6 service-icon">
+                        <i data-lucide="trending-up" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-dark-bg mb-4">Build Your Authority Online (Without Feeling Like a Salesperson)</h3>
+                    <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                        You're an expert, not a marketer — but nobody knows you exist. I create data-driven visibility strategies that position you as THE authority in your field, attract ideal clients, and let your expertise do the selling.
+                    </p>
+                    <div class="pt-4 border-t border-gray-200">
+                        <p class="text-sm font-bold text-primary uppercase tracking-wide">
+                            For: Consultants, coaches, thought leaders
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16" data-aos="fade-up" data-aos-delay="400">
+                <a href="#contact" class="inline-block px-12 py-5 bg-primary text-white rounded-2xl text-xl font-black hover:shadow-xl hover:scale-105 transition duration-300 shadow-lg">
+                    Let's Fix Your Digital Strategy →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT SECTION -->
+    <section id="about" class="py-24 sm:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-16 items-start">
+
+            <!-- Left Column -->
+            <div class="md:col-span-2" data-aos="fade-right" data-aos-duration="1000">
+                <h2 class="text-5xl sm:text-6xl font-black text-dark-bg mb-6 leading-tight">
+                    Why a <span class="text-secondary">Linguist</span> Makes a Better Digital Strategist
+                </h2>
+                <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                    Most digital marketers guess at what works. I know — because I study how humans actually process language and information. My PhD research in Linguistics gives me something most consultants don't have: <strong>the science behind why people engage, trust, and buy.</strong>
+                </p>
+                <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                    I've spent years teaching at university level (DELTA, CELTA, MA from Leicester), building e-learning systems for global institutions, and getting certified by Google and HubSpot. But here's what matters: <strong>I don't do cookie-cutter strategies.</strong>
+                </p>
+                <p class="text-xl text-gray-700 leading-relaxed">
+                    Your expertise is unique. Your audience is specific. Your strategy should be too. Let's build something that actually works for YOUR world — not someone else's template.
+                </p>
+            </div>
+
+            <!-- Right Column -->
+            <div class="md:col-span-1" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="bg-gray-50 p-8 rounded-xl border-2 border-primary shadow-lg">
+                    <h3 class="text-3xl font-black text-primary mb-6">The Academic Stuff</h3>
+                    <ul class="space-y-4 text-gray-800">
+                        <li class="flex items-start">
+                            <i data-lucide="chevron-right" class="w-6 h-6 text-secondary mr-3 flex-shrink-0 mt-1"></i>
+                            <span class="font-semibold">PhD Student in Linguistics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="chevron-right" class="w-6 h-6 text-secondary mr-3 flex-shrink-0 mt-1"></i>
+                            <span class="font-semibold">MA Applied Linguistics & TESOL (University of Leicester)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="chevron-right" class="w-6 h-6 text-secondary mr-3 flex-shrink-0 mt-1"></i>
+                            <span class="font-semibold">DELTA & CELTA (University of Cambridge)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="chevron-right" class="w-6 h-6 text-secondary mr-3 flex-shrink-0 mt-1"></i>
+                            <span class="font-semibold">Google for Education Certified Trainer</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="chevron-right" class="w-6 h-6 text-secondary mr-3 flex-shrink-0 mt-1"></i>
+                            <span class="font-semibold">HubSpot Inbound Marketing Certification</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TESTIMONIALS -->
+    <section id="testimonials" class="py-24 sm:py-32 bg-dark-bg text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-5xl sm:text-6xl font-black mb-6">
+                    Real Results from <span class="text-secondary">Real Projects</span>
+                </h2>
+                <p class="text-2xl text-blue-200 max-w-3xl mx-auto">
+                    Here's what happens when you combine linguistics research with digital strategy.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Testimonial 1 -->
+                <div class="bg-slate-800 p-10 rounded-3xl shadow-xl border-2 border-primary hover-lift" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="quote" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <p class="text-xl italic mb-8 leading-relaxed text-gray-300">
+                        "Our completion rates went from 32% to 67% after Bernardo redesigned our training modules. He didn't just make them 'prettier' — he restructured how information flows based on actual cognitive load theory. Game changer."
+                    </p>
+                    <p class="font-bold text-xl text-blue-400">
+                        - L&D Director, Fortune 500 Company
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-slate-800 p-10 rounded-3xl shadow-xl border-2 border-secondary hover-lift" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="quote" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <p class="text-xl italic mb-8 leading-relaxed text-gray-300">
+                        "Finally, someone who understands that 'just translate it' doesn't work for global content. Bernardo caught cultural nuances our entire marketing team missed. Worth every penny."
+                    </p>
+                    <p class="font-bold text-xl text-amber-400">
+                        - Head of International Growth, SaaS Startup
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION with Bold CTA -->
+    <section id="contact" class="py-24 sm:py-32 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div data-aos="fade-up">
+                <h2 class="text-5xl sm:text-7xl font-black text-dark-bg mb-6 leading-tight">
+                    Let's Stop Wasting Your <span class="text-secondary">Potential</span>
+                </h2>
+                <p class="text-2xl text-gray-700 mb-12 leading-relaxed">
+                    Book a <strong>free 30-minute strategy call.</strong> I'll audit your current digital presence, identify what's holding you back, and show you exactly what needs to change. No fluff. No sales pitch. Just honest, actionable advice.
+                </p>
+
+                <a href="mailto:your_email@example.com" class="inline-block px-14 py-6 bg-secondary text-white rounded-2xl text-2xl font-black hover:shadow-xl hover:scale-105 transition duration-300 shadow-lg mb-16">
+                    Book Your Free Strategy Call →
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="mt-20 bg-white p-10 rounded-3xl shadow-xl border-2 border-gray-200" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-3xl font-black text-dark-bg mb-8">Prefer Email? Start Here</h3>
+                <form class="space-y-6">
+                    <input type="text" placeholder="Your Name" class="w-full p-5 border-2 border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary transition duration-300 text-lg font-medium" required>
+                    <input type="email" placeholder="Your Email" class="w-full p-5 border-2 border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary transition duration-300 text-lg font-medium" required>
+                    <textarea placeholder="Tell me what you're struggling with..." rows="5" class="w-full p-5 border-2 border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary transition duration-300 text-lg font-medium" required></textarea>
+                    <button type="submit" class="w-full py-5 bg-primary text-white rounded-2xl text-xl font-black hover:shadow-xl hover:scale-[1.02] transition duration-300">
+                        Send Message →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p class="text-lg mb-4">&copy; 2025 Bernardo. All rights reserved. | Specializing in Digital Communication Strategy.</p>
+            <div class="flex justify-center space-x-8 text-lg">
+                <a href="#" class="hover:text-white transition duration-300 hover:scale-110 inline-block font-semibold">LinkedIn</a>
+                <a href="#" class="hover:text-white transition duration-300 hover:scale-110 inline-block font-semibold">Twitter</a>
+                <a href="#" class="hover:text-white transition duration-300 hover:scale-110 inline-block font-semibold">ResearchGate</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
